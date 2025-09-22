@@ -9,7 +9,7 @@ function App() {
     if (!query) return;
     setLoading(true);
 
-    const apiKey = "234fe068cd854faea86139234b390909"; // 🔑 Replace with your key
+    const apiKey = "234fe068cd854faea86139234b390909"; 
     const res = await fetch(
       `https://api.spoonacular.com/recipes/findByIngredients?ingredients=${query}&number=12&apiKey=${apiKey}`
     );
@@ -28,13 +28,13 @@ return (
       backgroundImage: `url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=80')`
     }}
   >
-    {/* Dark overlay for better text readability */}
+
     <div className="min-h-screen bg-black/40 p-6">
       <h1 className="text-4xl font-extrabold text-center text-yellow-300 drop-shadow-lg mb-8">
         🍳 Recipe Finder
       </h1>
 
-      {/* Search Box */}
+
       <div className="flex justify-center mb-8">
         <input
           type="text"
@@ -51,14 +51,14 @@ return (
         </button>
       </div>
 
-      {/* Loading */}
+   
       {loading && (
         <p className="text-center text-lg text-yellow-300 font-medium animate-pulse">
           Finding delicious recipes... 🍲
         </p>
       )}
 
-      {/* Recipes */}
+
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
         {recipes.map((recipe) => (
           <div
@@ -93,7 +93,7 @@ return (
         ))}
       </div>
 
-      {/* Empty state */}
+ 
       {!loading && recipes.length === 0 && (
         <p className="text-center text-white mt-10">
           🍕 Start by entering ingredients above to find recipes!
